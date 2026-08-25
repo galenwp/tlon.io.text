@@ -14,7 +14,7 @@ function build() {
 }
 
 await build();
-for (const file of ["content.md", "logo.svg", "on-book.jpg", "style.css", "typewriter.js", "scripts/build.mjs", "diatype/ABCDiatypeMono-Regular-Trial.woff2", "diatype/ABCDiatypeMono-Bold-Trial.woff2"]) {
+for (const file of ["content.md", "logo.svg", "on-book.jpg", "style.css", "typewriter.js", "scripts/build.mjs", "diatype/ABCDiatypeMono-Regular-Trial.woff2", "diatype/ABCDiatypeMono-RegularItalic-Trial.woff2", "diatype/ABCDiatypeMono-Bold-Trial.woff2"]) {
   (async () => {
     for await (const _ of watch(join(root, file))) {
       try { await build(); } catch {}

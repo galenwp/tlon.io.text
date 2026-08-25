@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { marked } from "marked";
 
 const root = resolve(import.meta.dirname, "..");
 const source = await readFile(resolve(root, "content.md"), "utf8");
@@ -28,34 +29,41 @@ function readContent(markdown) {
       list = key;
     }
   }
-  const sections = match[2].trim().split(/\n(?=## )/).map((section) => {
+  const body = match[2].trim();
+  const firstFeature = body.search(/^## /m);
+  if (firstFeature === -1) throw new Error("content.md needs feature callouts");
+  const introduction = body.slice(0, firstFeature).trim();
+  const sections = body.slice(firstFeature).trim().split(/\n(?=## )/).map((section) => {
     const [heading, ...body] = section.trim().split("\n");
     return { heading: heading.replace(/^## /, ""), body: body.join("\n").trim() };
   });
-  return { meta, sections };
+  return { meta, introduction, sections };
 }
 
-const { meta, sections } = readContent(source);
-for (const field of ["title", "taglines", "description", "iphone_url", "android_url"]) {
+const { meta, introduction, sections } = readContent(source);
+for (const field of ["title", "taglines", "iphone_url", "android_url"]) {
   if (!meta[field]) throw new Error(`Missing frontmatter field: ${field}`);
 }
 if (!Array.isArray(meta.taglines) || meta.taglines.length === 0) throw new Error("Add at least one tagline");
+if (!introduction) throw new Error("Add opening copy before the feature callouts");
 if (sections.length !== 3) throw new Error("content.md must contain exactly three feature callouts");
 
 const features = sections.map(({ heading, body }) => `
         <article class="feature">
-          <h2>${escapeHtml(heading)}</h2>
-          <p>${escapeHtml(body)}</p>
+          <h2>${marked.parseInline(heading)}</h2>
+          <div class="feature-copy">${marked.parse(body)}</div>
         </article>`).join("");
 
 const taglines = JSON.stringify(meta.taglines).replaceAll("<", "\\u003c");
+const introductionHtml = marked.parse(introduction);
+const description = introductionHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 const html = `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="${escapeHtml(meta.description)}">
+    <meta name="description" content="${escapeHtml(description)}">
     <title>${escapeHtml(meta.title)} — ${escapeHtml(meta.taglines[0])}</title>
     <link rel="stylesheet" href="/style.css">
   </head>
@@ -67,7 +75,7 @@ const html = `<!doctype html>
         </svg>
         <p class="wordmark">${escapeHtml(meta.title)}</p>
         <h1><span id="tagline">${escapeHtml(meta.taglines[0])}</span><span class="cursor" aria-hidden="true">█</span></h1>
-        <p class="description">${escapeHtml(meta.description)}</p>
+        <div class="description">${introductionHtml}</div>
         <nav aria-label="Download Tlon Messenger">
           <a href="${escapeHtml(meta.iphone_url)}">iOS <span aria-hidden="true">↗</span></a>
           <a href="${escapeHtml(meta.android_url)}">Android <span aria-hidden="true">↗</span></a>
@@ -95,6 +103,7 @@ await Promise.all([
   writeFile(resolve(root, "dist/icon.svg"), await readFile(resolve(root, "logo.svg"))),
   writeFile(resolve(root, "dist/on-book.jpg"), await readFile(resolve(root, "on-book.jpg"))),
   writeFile(resolve(root, "dist/fonts/ABCDiatypeMono-Regular-Trial.woff2"), await readFile(resolve(root, "diatype/ABCDiatypeMono-Regular-Trial.woff2"))),
+  writeFile(resolve(root, "dist/fonts/ABCDiatypeMono-RegularItalic-Trial.woff2"), await readFile(resolve(root, "diatype/ABCDiatypeMono-RegularItalic-Trial.woff2"))),
   writeFile(resolve(root, "dist/fonts/ABCDiatypeMono-Bold-Trial.woff2"), await readFile(resolve(root, "diatype/ABCDiatypeMono-Bold-Trial.woff2"))),
 ]);
 console.log("Built dist/index.html");

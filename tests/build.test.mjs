@@ -7,7 +7,7 @@ test("build produces the complete static page", async () => {
   const result = spawnSync(process.execPath, ["scripts/build.mjs"], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
   const html = await readFile("dist/index.html", "utf8");
-  assert.match(html, /id="tagline">Own your messenger, own your agent\.<\/span>/);
+  assert.match(html, /id="tagline">Keep your life\. Change your model\.<\/span>/);
   assert.equal((html.match(/class="feature"/g) || []).length, 3);
   assert.doesNotMatch(html, /class="number"/);
   assert.match(html, />iOS <span/);
@@ -15,6 +15,8 @@ test("build produces the complete static page", async () => {
   assert.match(html, /<svg class="logo"[^>]+>/);
   assert.match(html, /fill="currentColor"/);
   assert.match(html, /class="hero-image" src="\/on-book\.jpg"/);
+  assert.match(html, /<em>forever<\/em>/);
+  assert.match(html, /class="feature-copy"><p>/);
   assert.match(html, /apps\.apple\.com/);
   assert.match(html, /play\.google\.com/);
 });
