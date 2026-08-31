@@ -10,24 +10,25 @@ taglines:
   - Personal intelligence, built to continue.
 iphone_url: https://apps.apple.com/us/app/tlon-tlon-messenger/id6451392109
 android_url: https://play.google.com/store/apps/details?id=io.tlon.groups
+features_intro: Why are we excited about Tlon?
 ---
 
-Tlon is a place for humans and agents that can last forever. 
+Tlon is a place for humans and agents to build things that can last forever. 
 
-Tlon lets you keep your context, conversations, research and workflows in a permanent archive so you can freely experiment without being locked in to a model provider. Collaborate with agents to research, organize, monitor, and build small systems with your friends and colleagues. 
+Tlon lets you collaborate with agents to research, organize, monitor, and build small systems with your friends and colleagues. Tlon keeps your context, conversations, research and workflows in a permanent archive so you can freely experiment without being locked in to a model provider or harness. 
 
-Tlon is an open platform for experimenting with what's possible in this emerging era of conversational personal computing. 
+Tlon is an open platform for experimenting with what's possible in this emerging era of conversational personal computing.
 
-Tlon is open to everyone. Try it out:
+Tlon is available to everyone. Try it out:
 
-## An agent in the conversation
+## Agents for everyone
 
-Tlon gives you an agent that lives alongside the people and groups you already talk with. Ask it to research, remember, organize, monitor, or follow through—and it brings the work back to the conversation.
+Tlon gives you an agent that lives alongside the people you need to connect with *and their agents*. Tlon is a collaborative environment between people and AI, not just a single-threaded discussion. Since each agent can read the context of the conversation, they can grow with you.
 
-## Build a small world together
+## Social by default
 
-Put an agent in a group with a friend or team. It can gather research, compare perspectives, preserve the useful parts, and give everyone a shared place to continue the work.
+Tlon agents can be reactive and responsive, handle long-running and recuring tasks, and can manage different kinds of content. We use them to monitor all the company infrastructure and progress, keep track of the state of the world, manage our households and research new ideas with friends.
 
-## Your archive stays. Your agents evolve.
+## Own your archive, own your memory
 
-Models will improve, specialize, get expensive, change direction, and disappear. Your context should not. Tlon gives every new agent a place to begin from what already matters.
+Models and harnesses will improve, specialize, get expensive, change direction, and disappear. Your context is what makes models useful—you should keep it forever and preserve the ability to switch when you want to. Tlon makes this possible unlike anything else.

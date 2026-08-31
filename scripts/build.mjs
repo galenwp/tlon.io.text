@@ -41,7 +41,7 @@ function readContent(markdown) {
 }
 
 const { meta, introduction, sections } = readContent(source);
-for (const field of ["title", "taglines", "iphone_url", "android_url"]) {
+for (const field of ["title", "taglines", "iphone_url", "android_url", "features_intro"]) {
   if (!meta[field]) throw new Error(`Missing frontmatter field: ${field}`);
 }
 if (!Array.isArray(meta.taglines) || meta.taglines.length === 0) throw new Error("Add at least one tagline");
@@ -77,12 +77,13 @@ const html = `<!doctype html>
         <h1><span id="tagline">${escapeHtml(meta.taglines[0])}</span><span class="cursor" aria-hidden="true">█</span></h1>
         <div class="description">${introductionHtml}</div>
         <nav aria-label="Download Tlon Messenger">
-          <a href="${escapeHtml(meta.iphone_url)}">iOS <span aria-hidden="true">↗</span></a>
+          <a href="${escapeHtml(meta.iphone_url)}">Apple <span aria-hidden="true">↗</span></a>
           <a href="${escapeHtml(meta.android_url)}">Android <span aria-hidden="true">↗</span></a>
         </nav>
         <img class="hero-image" src="/on-book.jpg" alt="Tlon Messenger open on a phone resting on a book">
       </header>
-      <section class="features" aria-label="Features">${features}
+      <section class="features" aria-label="Features">
+        <p class="features-intro"><strong>${escapeHtml(meta.features_intro)}</strong></p>${features}
       </section>
       <footer>
         <a href="mailto:support@tlon.io">Contact</a>
